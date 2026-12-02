@@ -8,7 +8,7 @@ resource "aws_s3_bucket" "finance-20261201" {
 
 # Upload an item to the new bucket
 # using 'aws_s3_bucket_object' resource type.
-resource "aws_s3_bucket_object" "finance-2026" {
+resource "aws_s3_object" "finance-2026" {
   content = "/root/finance/finance-2026.docx"
   key     = "finance-2026.docx"
   bucket  = aws_s3_bucket.finance-20261201.id
