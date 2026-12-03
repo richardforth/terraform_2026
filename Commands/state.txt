@@ -1,0 +1,53 @@
+# Syntax:
+# terraform state <subcommand> [options] [args]
+
+# Subcommands:
+# ------------
+# list
+# mv
+# pull
+# rm
+# show
+
+# list resources in the state file
+# only prints resource address and no other details about the resource eg "local_file.my-file"
+terraform state list
+
+# You CAN provide a resource address but if it exists all it will print is the address, eg
+terraffor state list aws_s3_bucket.finance
+aws_s3_bucket.finance
+
+# To get detailed output about a resource in the state file, use terraform state show
+# Show state for a specific resource
+terraform state show aws_s3_bucket.finance
+(output omitted)
+
+# Syntax for terraform state mv command:
+# terraform state mv [options] SOURCE DESTINATION
+# !! Remember to update the name of the resource in the confguration files manually, as
+#    this command only manipulates state.
+terraform state mv aws_dynamodb_table.state-locking aws_dynamodb_table.state-locking-db
+Move "aws_dynamodb_table.state-locking" to "aws_dynamodb_table.state-locking-db" Successfully moved 1 object(s).
+
+# terraform state pull
+# Used to pull remote state (ie in the absence of a local state file)
+terraform state pull
+# The output is JSON, so pull can be combined with jq to perform JSON queries:
+$ terraform state pull | jq '.resources() | select(.name == "state-locking-db").instances [].attributes.hash_key'
+
+# terraform state rm ADDRESS
+# Used to remove an item from state
+# A great use case for this was removing Azure backups from remote state after an initial
+# terraform apply, because azure now puts a 14 day hold on deleting backups. and this caused terraform
+# to error on deletion of the backups, the answer was to delete once, then delete from state, then
+# reapply to delete the rest of the infrastructure.
+terraform state rm aws_s3_bucket.finance
+# Dont forget to remove the associated resource block from the configuation as this only manages state.
+
+# Resources removed form state files are not removed from the real world infrastructure, they are only
+# removed from terraform management. 
+
+# use cases may include the secenario above where deletion of real world infrastructure has a blocker,
+# or where you only use terraform from provisioning of resources that will later be managed manually
+# such as data disks that may change in performance (Standard HDD LRS to Premium SSD LRS), however you
+# can also manage this through lifecycle policies rather than deleting from state.
