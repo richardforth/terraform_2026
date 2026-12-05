@@ -5,4 +5,11 @@ resource "aws_instance" "webserver" {
     Name        = "webserver"
     Description = "An Nginx WebServer on Ubuntu"
   }
+  user_data = <<-EOF
+              #!/bin/bash
+              sudo apt -y update
+              sudo apt -y install nginx
+              sudo systemctl enable nginx
+              sudo systemctl start nginx
+              EOF
 }
