@@ -13,10 +13,22 @@ resource "aws_instance" "webserver" {
               sudo systemctl start nginx
               EOF
   key_name = aws_key_pair.web.id
+  vpc_security_group_ids = [aws_security_group.ssh-access.id]
 }
 
 # Example of using an existing public key supplied by the user
 # from their local machine
 resource "aws_key_pair" "web" {
   public_key = file("/root/.ssh/web.pub")
+}
+
+resource "aws_security_group" "ssh-access" {
+  name = "ssh-access"
+  description = "Allow SSH access from the internet"
+  ingress {
+    from_port = 22
+    to_port = 22
+    protocol = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
 }
