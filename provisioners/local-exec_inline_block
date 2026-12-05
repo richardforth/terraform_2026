@@ -1,0 +1,15 @@
+# local-exec runs on the local machine where we are running terraform
+# A great example of when to use a local-exec provisioner would be to
+# write critical output variables like IP addresses of instances that
+# are deployed, to a local file for safekeeping and later use.
+#####
+# Note the example here goes inside a resource block such as an
+# "aws_instance" block, but it is shown here in isolation only
+# for illustration purposes.
+#####
+# Note also that this example code references a fictitious instance
+# address aws_instance.webserver, so adjust this as necessary to reference
+# real addresses in your terraform IaC code.
+provisioner "local-exec" {
+  command = "echo ${aws_instance.webserver.public_ip} >> /tmp/ips.txt"
+}
