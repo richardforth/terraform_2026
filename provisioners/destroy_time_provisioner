@@ -1,7 +1,7 @@
 # So far, previous examples of provisioners have been
 # classifiied by default as "create-time provisioners",
 # however we can make use of destroy-time provisioners,
-# which can help do any necessary cleanup tasks once an
+# which can help do any necessary cleanup tasks before an
 # instance has been destroyed. To distinguish a provisioner
 # block as a destroy-time provisioner, make use of the
 # when = destroy parameter.
