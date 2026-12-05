@@ -12,4 +12,11 @@ resource "aws_instance" "webserver" {
               sudo systemctl enable nginx
               sudo systemctl start nginx
               EOF
+  key_name = aws_key_pair.web.id
+}
+
+# Example of using an existing public key supplied by the user
+# from their local machine
+resource "aws_key_pair" "web" {
+  public_key = file("/root/.ssh/web.pub")
 }
