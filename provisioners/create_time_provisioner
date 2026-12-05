@@ -11,6 +11,7 @@
 # address aws_instance.webserver, so adjust this as necessary to reference
 # real addresses in your terraform IaC code.
 provisioner "local-exec" {
+  on_failure = continue # you can also set this to fail, which is the default
   command = "echo ${aws_instance.webserver.public_ip} >> /tmp/ips.txt"
 }
 # This block goes inside a resource block
