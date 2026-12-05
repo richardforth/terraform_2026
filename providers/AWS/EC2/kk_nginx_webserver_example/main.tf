@@ -32,3 +32,9 @@ resource "aws_security_group" "ssh-access" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 }
+
+# Add an output var so we can get the IP of the machine
+# to access it, saves clicking around the aws portal.
+output publicip {
+  value = aws_instance.webserver.public_ip
+}
