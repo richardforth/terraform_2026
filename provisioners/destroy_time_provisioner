@@ -1,0 +1,18 @@
+# So far, previous examples of provisioners have been
+# classifiied by default as "create-time provisioners",
+# however we can make use of destroy-time provisioners,
+# which can help do any necessary cleanup tasks once an
+# instance has been destroyed. To distinguish a provisioner
+# block as a destroy-time provisioner, make use of the
+# when = destroy parameter.
+####
+# Note that this still goes inside the resource block for
+# an aws_instance for example, but here it is shown only
+# in isolation for illustration purposes.
+provisioner = "local-exec" {
+  when    = destroy
+  command = "echo Instance ${aws_instance.webserver.public_ip} Destroyed > /tmp/instance_state.txt"
+}
+# This was a simple example, but you might find a use-case such
+# as cleaning up the local /etc/hosts file if not using DNS eg
+# for development VMs that dont need a public DNS record
