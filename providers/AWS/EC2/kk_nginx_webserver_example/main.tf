@@ -5,14 +5,14 @@ resource "aws_instance" "webserver" {
     Name        = "webserver"
     Description = "An Nginx WebServer on Ubuntu"
   }
-  user_data = <<-EOF
+  user_data              = <<-EOF
               #!/bin/bash
               sudo apt -y update
               sudo apt -y install nginx
               sudo systemctl enable nginx
               sudo systemctl start nginx
               EOF
-  key_name = aws_key_pair.web.id
+  key_name               = aws_key_pair.web.id
   vpc_security_group_ids = [aws_security_group.ssh-access.id]
 }
 
@@ -23,18 +23,18 @@ resource "aws_key_pair" "web" {
 }
 
 resource "aws_security_group" "ssh-access" {
-  name = "ssh-access"
+  name        = "ssh-access"
   description = "Allow SSH access from the internet"
   ingress {
-    from_port = 22
-    to_port = 22
-    protocol = "tcp"
+    from_port   = 22
+    to_port     = 22
+    protocol    = "tcp"
     cidr_blocks = ["0.0.0.0/0"]
   }
 }
 
 # Add an output var so we can get the IP of the machine
 # to access it, saves clicking around the aws portal.
-output publicip {
+output "publicip" {
   value = aws_instance.webserver.public_ip
 }

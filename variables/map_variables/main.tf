@@ -1,4 +1,4 @@
-resource local_file my-pet {
+resource "local_file" "my-pet" {
   filename = "C:\\Users\\richa\\Terraform\\map_variables\\pets.txt"
-  content = var.file-content["statement2"]
+  content  = var.file-content["statement2"]
 }

@@ -1,6 +1,6 @@
-resource local_file bella {
+resource "local_file" "bella" {
   filename = var.filename
-  content = <<-EOF
+  content  = <<-EOF
     Name          : ${var.bella.name}
     Age           : ${var.bella.age}
     Colour        : ${var.bella.color}

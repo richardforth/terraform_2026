@@ -5,6 +5,6 @@ provider "aws" {
   skip_requesting_account_id  = true
 
   endpoints {
-    iam                       = "http://aws:4566"
+    iam = "http://aws:4566"
   }
 }

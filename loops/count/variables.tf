@@ -6,7 +6,7 @@ variable "filename" {
     "C:\\Users\\richa\\Terraform\\loops\\count\\dogs.txt",
     "C:\\Users\\richa\\Terraform\\loops\\count\\cows.txt",
     "C:\\Users\\richa\\Terraform\\loops\\count\\ducks.txt"
-  ]  
+  ]
 }
 
 variable "content" {

@@ -2,7 +2,7 @@
 resource "aws_launch_configuration" "example" {
   image_id        = "ami-0fb653ca2d3203ac1"
   instance_type   = "t2.micro"
-  security groups = [aws_security_group.instance.id]
+  security_groups = [aws_security_group.instance.id]
 
   user_data = <<-EOF
               #!/bin/bash
@@ -21,9 +21,9 @@ resource "aws_autoscaling_group" "example" {
   launch_configuration = aws_launch_configuration.example.name
   vpc_zone_identifier  = data.aws_subnets.default.ids
 
-  target_group_arns    = [aws_lb_target_group.asg.arn]
-  health_check_type    = "ELB"
-  
+  target_group_arns = [aws_lb_target_group.asg.arn]
+  health_check_type = "ELB"
+
   min_size = 2
   max_size = 10
 
@@ -43,7 +43,7 @@ data "aws_vpc" "default" {
 data "aws_subnets" "default" {
   filter {
     name   = "vpc-id"
-    values = [data.aws_vpc.default.id] 
+    values = [data.aws_vpc.default.id]
   }
 }
 
@@ -71,7 +71,7 @@ resource "aws_lb_listener" "http" {
       message_body = "404: page not found"
       status-code  = 404
     }
-  } 
+  }
 }
 
 # Add an AWS security Group for the alb as aws_security_group.alb with name terraform-example-alb

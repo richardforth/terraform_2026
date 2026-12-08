@@ -1,6 +1,6 @@
 resource "local_file" "pet" {
   filename        = var.filename
-  content         =  "I love ${random_pet.my-pet.id}!"
+  content         = "I love ${random_pet.my-pet.id}!"
   file_permission = var.file_permissions
 }
 
@@ -9,7 +9,7 @@ resource "local_file" "pet" {
 # of the resource local_file.pet. This means that 
 # random_pet.my-pet has to be created FIRST instead of LAST
 resource "random_pet" "my-pet" {
-  prefix = var.prefix
+  prefix    = var.prefix
   separator = var.separator
-  length = var.length
+  length    = var.length
 }

@@ -1,8 +1,8 @@
-resource local_file my_file {
-  filename = var.filename[count.index]
-  content = var.content
+resource "local_file" "my_file" {
+  filename        = var.filename[count.index]
+  content         = var.content
   file_permission = var.file_permissions
-  count = length(var.filename)
+  count           = length(var.filename)
 }
 
 # One drawback of using count, like this, is that the resources are created

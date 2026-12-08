@@ -18,18 +18,18 @@ resource "aws_instance" "example" {
 
 variable "server_port" {
   description = "The port the server will use for HTTP requests"
-  type    = number
-  default = 8080
+  type        = number
+  default     = 8080
 }
 
 resource "aws_security_group" "instance" {
   name = "terraform-example-instance"
 
   ingress {
-    from_port      = var.server_port
-    to_port        = var.server_port
-    protocol       = "tcp"
-    cidr_blocks    = ["0.0.0.0/0"]
+    from_port   = var.server_port
+    to_port     = var.server_port
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
   }
 }
 

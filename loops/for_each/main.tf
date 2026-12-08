@@ -1,8 +1,8 @@
-resource local_file my_file {
-  filename = each.value
-  content = var.content
+resource "local_file" "my_file" {
+  filename        = each.value
+  content         = var.content
   file_permission = var.file_permissions
-  for_each = toset(var.filename) # here we convert the list of strings to a set of strings, note that sets cannot contain duplicate values
+  for_each        = toset(var.filename) # here we convert the list of strings to a set of strings, note that sets cannot contain duplicate values
 }
 
 # One drawback of using count, like this, is that the resources are created

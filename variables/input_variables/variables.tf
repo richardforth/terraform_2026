@@ -1,23 +1,23 @@
 variable "filename" {
-    default = "C:\\Users\\richa\\Terraform\\input_variables\\pets.txt"
+  default = "C:\\Users\\richa\\Terraform\\input_variables\\pets.txt"
 }
 
 variable "content" {
-    default = "We love pets!"
+  default = "We love pets!"
 }
 
 variable "prefix" {
-    default = "Mrs"
+  default = "Mrs"
 }
 
 variable "separator" {
-    default = "."
+  default = "."
 }
 
 variable "length" {
-    default = "1"
+  default = "1"
 }
 
 variable "file_permissions" {
-    default = "0700"
+  default = "0700"
 }
