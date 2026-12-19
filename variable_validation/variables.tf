@@ -1,3 +1,7 @@
+variable "environment" {
+    default = "development"
+}
+
 variable "instance_type" {
   type        = string
   description = "EC2 instance type for the application server"
@@ -17,10 +21,11 @@ variable "instance_type" {
   # fix this. I can see what they were trying to acheive....
   validation {
     condition = (
-      var.instance_type == "t3.micro" ||
-      var.instance_type == "t3.small" ||
-    !startswith(var.instance_type, "t3"))
-    error_message = "T3.micro and t3.small are only allowed for development environments. Use t3.medium or larger for staging and production."
+      var.environment == "development" ||
+      !contains(["t3.micro", "t3.small"], var.instance_type)
+    )
+
+    error_message = "T3.micro and t3.small are only allowed for development environments."
   }
 
   validation {
