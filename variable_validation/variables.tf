@@ -15,10 +15,6 @@ variable "instance_type" {
     error_message = "Instance type must be an approved type from the t3, m5, or c5 families. Graviton instances require architecture approval."
   }
 
-  # this one is actually wrong, if you run with t3.micro/t3.small,
-  # this validation passes! the error_message only fires if the
-  # condition is NOT met. Copied from a tutorial slide. I need to
-  # fix this. I can see what they were trying to acheive....
   validation {
     condition = (
       var.environment == "development" ||
